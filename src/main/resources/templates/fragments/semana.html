@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <div th:fragment="semana" class="semana-container">
+        <div class="semana-header">
+            <div class="semana-navegacion">
+                <button class="btn btn-nav" onclick="cambiarSemana(-1)">
+                    ← Semana Anterior
+                </button>
+                <div class="semana-info">
+                    <h2>Vista Semanal</h2>
+                    <p th:text="${'Semana del ' + #temporals.format(semanaActual, 'dd/MM/yyyy') + ' al ' + #temporals.format(semanaActual.plusDays(6), 'dd/MM/yyyy')}"></p>
+                </div>
+                <button class="btn btn-nav" onclick="cambiarSemana(1)">
+                    Semana Siguiente →
+                </button>
+            </div>
+        </div>
+
+        <div class="semana-grid">
+            <!-- Lunes -->
+            <div th:with="dia=${semanaActual.with(T(java.time.DayOfWeek).MONDAY)}"
+                 th:class="${dia.equals(T(java.time.LocalDate).now()) ? 'semana-dia hoy' : 'semana-dia'}">
+                <div class="dia-header">
+                    <h3>Lunes</h3>
+                    <span th:text="${#temporals.format(dia, 'dd/MM')}"></span>
+                </div>
+                <div class="tareas-del-dia">
+                    <th:block th:each="tarea : ${tareas}">
+                        <div th:if="${tarea.fecha.equals(dia)}"
+                             th:class="${'tarea-item-semana priority-border-' + tarea.prioridad.toLowerCase()}"
+                             th:onclick="'mostrarDetallesTarea(' + ${tarea.id} + ')'"
+                             th:data-tarea-id="${tarea.id}">
+                            <div class="tarea-hora-semana" th:text="${tarea.horaFin != null ? #temporals.format(tarea.horaFin, 'HH:mm') : 'Sin hora'}"></div>
+                            <div class="tarea-titulo-semana" th:text="${tarea.titulo}"></div>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+
+            <!-- Martes -->
+            <div th:with="dia=${semanaActual.with(T(java.time.DayOfWeek).TUESDAY)}"
+                 th:class="${dia.equals(T(java.time.LocalDate).now()) ? 'semana-dia hoy' : 'semana-dia'}">
+                <div class="dia-header">
+                    <h3>Martes</h3>
+                    <span th:text="${#temporals.format(dia, 'dd/MM')}"></span>
+                </div>
+                <div class="tareas-del-dia">
+                    <th:block th:each="tarea : ${tareas}">
+                        <div th:if="${tarea.fecha.equals(dia)}"
+                             th:class="${'tarea-item-semana priority-border-' + tarea.prioridad.toLowerCase()}"
+                             th:onclick="'mostrarDetallesTarea(' + ${tarea.id} + ')'"
+                             th:data-tarea-id="${tarea.id}">
+                            <div class="tarea-hora-semana" th:text="${tarea.horaFin != null ? #temporals.format(tarea.horaFin, 'HH:mm') : 'Sin hora'}"></div>
+                            <div class="tarea-titulo-semana" th:text="${tarea.titulo}"></div>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+
+            <!-- Miércoles -->
+            <div th:with="dia=${semanaActual.with(T(java.time.DayOfWeek).WEDNESDAY)}"
+                 th:class="${dia.equals(T(java.time.LocalDate).now()) ? 'semana-dia hoy' : 'semana-dia'}">
+                <div class="dia-header">
+                    <h3>Miércoles</h3>
+                    <span th:text="${#temporals.format(dia, 'dd/MM')}"></span>
+                </div>
+                <div class="tareas-del-dia">
+                    <th:block th:each="tarea : ${tareas}">
+                        <div th:if="${tarea.fecha.equals(dia)}"
+                             th:class="${'tarea-item-semana priority-border-' + tarea.prioridad.toLowerCase()}"
+                             th:onclick="'mostrarDetallesTarea(' + ${tarea.id} + ')'"
+                             th:data-tarea-id="${tarea.id}">
+                            <div class="tarea-hora-semana" th:text="${tarea.horaFin != null ? #temporals.format(tarea.horaFin, 'HH:mm') : 'Sin hora'}"></div>
+                            <div class="tarea-titulo-semana" th:text="${tarea.titulo}"></div>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+
+            <!-- Jueves -->
+            <div th:with="dia=${semanaActual.with(T(java.time.DayOfWeek).THURSDAY)}"
+                 th:class="${dia.equals(T(java.time.LocalDate).now()) ? 'semana-dia hoy' : 'semana-dia'}">
+                <div class="dia-header">
+                    <h3>Jueves</h3>
+                    <span th:text="${#temporals.format(dia, 'dd/MM')}"></span>
+                </div>
+                <div class="tareas-del-dia">
+                    <th:block th:each="tarea : ${tareas}">
+                        <div th:if="${tarea.fecha.equals(dia)}"
+                             th:class="${'tarea-item-semana priority-border-' + tarea.prioridad.toLowerCase()}"
+                             th:onclick="'mostrarDetallesTarea(' + ${tarea.id} + ')'"
+                             th:data-tarea-id="${tarea.id}">
+                            <div class="tarea-hora-semana" th:text="${tarea.horaFin != null ? #temporals.format(tarea.horaFin, 'HH:mm') : 'Sin hora'}"></div>
+                            <div class="tarea-titulo-semana" th:text="${tarea.titulo}"></div>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+
+            <!-- Viernes -->
+            <div th:with="dia=${semanaActual.with(T(java.time.DayOfWeek).FRIDAY)}"
+                 th:class="${dia.equals(T(java.time.LocalDate).now()) ? 'semana-dia hoy' : 'semana-dia'}">
+                <div class="dia-header">
+                    <h3>Viernes</h3>
+                    <span th:text="${#temporals.format(dia, 'dd/MM')}"></span>
+                </div>
+                <div class="tareas-del-dia">
+                    <th:block th:each="tarea : ${tareas}">
+                        <div th:if="${tarea.fecha.equals(dia)}"
+                             th:class="${'tarea-item-semana priority-border-' + tarea.prioridad.toLowerCase()}"
+                             th:onclick="'mostrarDetallesTarea(' + ${tarea.id} + ')'"
+                             th:data-tarea-id="${tarea.id}">
+                            <div class="tarea-hora-semana" th:text="${tarea.horaFin != null ? #temporals.format(tarea.horaFin, 'HH:mm') : 'Sin hora'}"></div>
+                            <div class="tarea-titulo-semana" th:text="${tarea.titulo}"></div>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+
+            <!-- Sábado -->
+            <div th:with="dia=${semanaActual.with(T(java.time.DayOfWeek).SATURDAY)}"
+                 th:class="${dia.equals(T(java.time.LocalDate).now()) ? 'semana-dia hoy' : 'semana-dia'}">
+                <div class="dia-header">
+                    <h3>Sábado</h3>
+                    <span th:text="${#temporals.format(dia, 'dd/MM')}"></span>
+                </div>
+                <div class="tareas-del-dia">
+                    <th:block th:each="tarea : ${tareas}">
+                        <div th:if="${tarea.fecha.equals(dia)}"
+                             th:class="${'tarea-item-semana priority-border-' + tarea.prioridad.toLowerCase()}"
+                             th:onclick="'mostrarDetallesTarea(' + ${tarea.id} + ')'"
+                             th:data-tarea-id="${tarea.id}">
+                            <div class="tarea-hora-semana" th:text="${tarea.horaFin != null ? #temporals.format(tarea.horaFin, 'HH:mm') : 'Sin hora'}"></div>
+                            <div class="tarea-titulo-semana" th:text="${tarea.titulo}"></div>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+
+            <!-- Domingo -->
+            <div th:with="dia=${semanaActual.with(T(java.time.DayOfWeek).SUNDAY)}"
+                 th:class="${dia.equals(T(java.time.LocalDate).now()) ? 'semana-dia hoy' : 'semana-dia'}">
+                <div class="dia-header">
+                    <h3>Domingo</h3>
+                    <span th:text="${#temporals.format(dia, 'dd/MM')}"></span>
+                </div>
+                <div class="tareas-del-dia">
+                    <th:block th:each="tarea : ${tareas}">
+                        <div th:if="${tarea.fecha.equals(dia)}"
+                             th:class="${'tarea-item-semana priority-border-' + tarea.prioridad.toLowerCase()}"
+                             th:onclick="'mostrarDetallesTarea(' + ${tarea.id} + ')'"
+                             th:data-tarea-id="${tarea.id}">
+                            <div class="tarea-hora-semana" th:text="${tarea.horaFin != null ? #temporals.format(tarea.horaFin, 'HH:mm') : 'Sin hora'}"></div>
+                            <div class="tarea-titulo-semana" th:text="${tarea.titulo}"></div>
+                        </div>
+                    </th:block>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal para detalles de tarea -->
+    <div id="modal-detalles-tarea" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModalDetalles()">&times;</span>
+            <h2>Detalles de la Tarea</h2>
+            <div id="detalles-tarea-content">
+                <!-- Se llenará dinámicamente -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>
